@@ -61,7 +61,7 @@ Before running commands, the CLI checks that **`docker`**, **`jq`**, and **`git`
 
 - **Optional override:** set **`KANA_SKIP_DEPS_CHECK=1`** to skip this check (automation or minimal environments only).
 
-After you **create** an app or module, the CLI clones the dev workspace the same way as the web “Clone & develop” flow: a **git clone** of the app's repository, checked out on a **branch named after your email**. That step needs **`git`**, **`unzip`**, and a working network (it runs a public clone script). In **interactive** mode (no `--yes`), you may be asked whether to open the project in **Codex**, **Claude CLI** (in a **new** terminal window so Claude gets a normal TTY), **VS Code**, **Cursor**, or **skip** — the same editors as the web UI's Clone & develop buttons.
+After you **create** an app or module, the CLI clones the dev workspace the same way as the web “Clone & develop” flow: a **git clone** of the app's repository, checked out on a **branch named after your email**. That step needs **`git`**, **`unzip`**, and a working network (it runs a public clone script). In **interactive** mode (no `--yes`), you may be asked whether to open the project in **Codex**, **Claude CLI**, **OpenCode**, **Antigravity** (the terminal agents each open in a **new** terminal window so they get a normal TTY), **VS Code**, **Cursor**, or **skip** — the same editors as the web UI's Clone & develop buttons. OpenCode and Antigravity find the **`kana_tools`** MCP server in **`.opencode/opencode.json`** and **`.agents/mcp_config.json`**; an older checkout without them gets them from **`kana sync_workspace`**.
 
 ---
 
@@ -125,7 +125,7 @@ kana app use
 kana module use
 ```
 
-With no name, the CLI lists **every** app or module in the workspace — including **extensions** of those apps — and whether you already have a **local checkout**. Extension lines are marked **`[extension]`**. If you pick (or name) one that is **not** checked out, it **asks** whether to clone the dev workspace (same clone as create). If you pick one that **is** already checked out, it can offer **Codex** / **Claude CLI** / **VS Code** / **Cursor** / **skip** again. Use **`--yes`** to skip those prompts (clone without asking, and no editor offer after **`use`**). **`kana init`**, **`kana push`**, and **`kana publish`** then run against that extension the same way they do for a main app.
+With no name, the CLI lists **every** app or module in the workspace — including **extensions** of those apps — and whether you already have a **local checkout**. Extension lines are marked **`[extension]`**. If you pick (or name) one that is **not** checked out, it **asks** whether to clone the dev workspace (same clone as create). If you pick one that **is** already checked out, it can offer **Codex** / **Claude CLI** / **OpenCode** / **Antigravity** / **VS Code** / **Cursor** / **skip** again. Use **`--yes`** to skip those prompts (clone without asking, and no editor offer after **`use`**). **`kana init`**, **`kana push`**, and **`kana publish`** then run against that extension the same way they do for a main app.
 
 You can pass a name: **`kana app use "My app name"`**. When several resources share a name, use **scope flags** — see [Scope flags](commands.md#scope-flags) in [commands.md](commands.md).
 
