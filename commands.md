@@ -415,7 +415,7 @@ With **`--yes`**, you must either name the resource (positionals or scope flags)
 
 **Local-only delete** using the saved current target does **not** need **`kana customer`** / API — it uses **`~/.kana/current-*.json`** and removes **`~/.kana/repos/…`**.
 
-Stopping Docker is **best-effort**: if **`docker compose down`** fails, local folder removal (and **`--remote`**) may still proceed after a warning. The app's containers, running or stopped, are found from the compose file Docker records on them (label **`com.docker.compose.project.config_files`**) and stopped with **`docker compose -p <project> down --remove-orphans`**; when none are found, the command warns that nothing was stopped.
+The app's dev containers are stopped **first**. If they cannot be (Docker is not running, **`docker compose down`** fails), the command fails and nothing is deleted, locally or in Kana, so it can be run again. Without Docker installed there is nothing to stop. The app's containers, running or stopped, are found from the compose file Docker records on them (label **`com.docker.compose.project.config_files`**) and stopped with **`docker compose -p <project> --profile "*" down --remove-orphans`**, which includes services behind a Compose profile, such as the template's test browser; when none are found, the command warns that nothing was stopped.
 
 ### `kana app delete` / `kana module delete`
 
